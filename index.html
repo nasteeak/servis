@@ -109,9 +109,7 @@
                     <label>Услуги</label>
                     <div id="servicesContainer">
                         <div class="service-row">
-                            <select name="service[]" class="service-select">
-                                <option value="">Выберите услугу</option>
-                            </select>
+                            <input type="text" name="service[]" class="service-name" placeholder="Название услуги">
                             <input type="number" name="price[]" placeholder="Цена" class="service-price">
                             <button type="button" class="btn-remove" onclick="removeServiceRow(this)">✕</button>
                         </div>

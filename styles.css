@@ -127,13 +127,13 @@ body {
 .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0.8rem;
-    margin-bottom: 1.2rem;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .stat-card {
     background: var(--white);
-    padding: 1rem;
+    padding: 1.2rem;
     border-radius: 8px;
     box-shadow: 0 2px 8px var(--shadow);
     border-left: 4px solid var(--secondary);
@@ -448,14 +448,14 @@ body {
     align-items: center;
 }
 
-.service-select, .service-price {
+.service-name, .service-price {
     padding: 0.6rem;
     border: 2px solid var(--light);
     border-radius: 6px;
     outline: none;
 }
 
-.service-select:focus, .service-price:focus {
+.service-name:focus, .service-price:focus {
     border-color: var(--primary);
 }
 
@@ -726,7 +726,7 @@ body {
     .form-group label { font-size: 0.75rem; }
     .form-group input, .form-group select { padding: 0.5rem; font-size: 0.85rem; }
     .service-row { grid-template-columns: 1fr 70px 28px; gap: 0.4rem; margin-bottom: 0.4rem; }
-    .service-select, .service-price { padding: 0.4rem; font-size: 0.8rem; }
+    .service-name, .service-price { padding: 0.4rem; font-size: 0.8rem; }
     .btn-remove { width: 28px; height: 28px; font-size: 0.9rem; }
     .btn-add { padding: 0.5rem; font-size: 0.8rem; }
     .add-employee-form { grid-template-columns: 1fr; gap: 0.4rem; margin-bottom: 0.75rem; padding: 0.75rem; }

@@ -5,14 +5,6 @@ let employees = JSON.parse(localStorage.getItem('employees')) || [
     { id: 3, name: 'Сидоров Сидор Сидорович', position: 'Мастер' }
 ];
 
-let services = [
-    'Замена масла', 'Замена фильтров', 'Диагностика двигателя', 'Ремонт тормозной системы',
-    'Замена колодок', 'Развал-схождение', 'Замена свечей', 'Ремонт подвески',
-    'Замена ремня ГРМ', 'Компьютерная диагностика', 'Замена аккумулятора', 'Шиномонтаж',
-    'Балансировка колес', 'Ремонт выхлопной системы', 'Замена жидкости ГУР',
-    'Промывка инжектора', 'Ремонт кондиционера', 'Другое'
-];
-
 document.addEventListener('DOMContentLoaded', function() {
     renderOrders();
     updateStats();
@@ -32,9 +24,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function openModal(modalId) {
     document.getElementById(modalId).classList.add('active');
-    if (modalId === 'orderModal') {
-        updateServiceSelects();
-    }
 }
 
 function closeModal(modalId) {
@@ -43,9 +32,7 @@ function closeModal(modalId) {
         document.getElementById('orderForm').reset();
         document.getElementById('servicesContainer').innerHTML = `
             <div class="service-row">
-                <select name="service[]" class="service-select">
-                    <option value="">Выберите услугу</option>
-                </select>
+                <input type="text" name="service[]" class="service-name" placeholder="Название услуги">
                 <input type="number" name="price[]" placeholder="Цена" class="service-price">
                 <button type="button" class="btn-remove" onclick="removeServiceRow(this)">✕</button>
             </div>
@@ -60,8 +47,8 @@ function handleOrderSubmit(e) {
     const prices = [];
     
     formData.getAll('service[]').forEach((service, index) => {
-        if (service) {
-            orderServices.push(service);
+        if (service.trim() !== '') {
+            orderServices.push(service.trim());
             prices.push(parseFloat(formData.getAll('price[]')[index]) || 0);
         }
     });
@@ -335,29 +322,12 @@ function updateEmployeeSelects() {
     });
 }
 
-function updateServiceSelects() {
-    document.querySelectorAll('.service-select').forEach(select => {
-        const currentValue = select.value;
-        select.innerHTML = '<option value="">Выберите услугу</option>';
-        services.forEach(service => {
-            const option = document.createElement('option');
-            option.value = service;
-            option.textContent = service;
-            select.appendChild(option);
-        });
-        select.value = currentValue;
-    });
-}
-
 function addServiceRow() {
     const container = document.getElementById('servicesContainer');
     const row = document.createElement('div');
     row.className = 'service-row';
     row.innerHTML = `
-        <select name="service[]" class="service-select">
-            <option value="">Выберите услугу</option>
-            ${services.map(s => `<option value="${s}">${s}</option>`).join('')}
-        </select>
+        <input type="text" name="service[]" class="service-name" placeholder="Название услуги">
         <input type="number" name="price[]" placeholder="Цена" class="service-price">
         <button type="button" class="btn-remove" onclick="removeServiceRow(this)">✕</button>
     `;
